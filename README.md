@@ -1,6 +1,6 @@
 # oauth-auth-lab
 
-[![CI](https://github.com/Ayman6594/oauth-auth-lab/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Ayman6594/oauth-auth-lab/actions/workflows/ci.yml)
+[![CI](https://github.com/ayman-ibnousoufyane/oauth-auth-lab/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ayman-ibnousoufyane/oauth-auth-lab/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 A small Node.js login service built to learn authentication security end to end: local email/password accounts
@@ -13,6 +13,32 @@ scanners, and Prometheus/Grafana monitoring.
 Login is where most web apps get breached: weak password storage, session theft, CSRF, OAuth mix-ups, brute force.
 This project builds a login service in small phases, attacks it, fixes what broke, and writes down why each defense
 exists. It is a learning lab for security, cloud and DevOps, not a product.
+
+## How I built this
+
+I built this lab with Claude as a coding assistant. The split is below.
+
+**My decisions**
+- Three login methods: local password, Google and GitHub (OAuth 2.0 / OIDC).
+- Server-side sessions stored in MongoDB, not tokens kept in the browser.
+- Passwords hashed with argon2id.
+- Free tools only, so anyone can reproduce the lab at no cost.
+- Going public safely: no secrets in the repo, scanners in CI before anything is exposed.
+
+**What Claude did**
+- Wrote the application code (Express, Passport, sessions, security middleware).
+- Wrote the automated tests and the attack scripts.
+- Ran security checks (Trivy, Gitleaks, CodeQL) and proposed fixes for what they found.
+- Drafted the documentation.
+
+**My hands-on work (IT and operations)**
+- Created the OAuth apps and handled their secrets.
+- Built the Dockerfile, docker-compose, CI pipeline and Prometheus/Grafana configuration.
+- Ran the full stack and tested every login flow.
+- Attacked the app by hand (brute force, session and CSRF tests).
+- Set up and cleaned up the MongoDB Atlas, Render and Back4app deployments.
+- Built the brute-force alert in Grafana.
+- Reviewed CI, CodeQL and Dependabot results and approved each push.
 
 ## Architecture
 
@@ -78,7 +104,7 @@ unless marked otherwise.
 Either click **Code → Download ZIP** on GitHub and unzip it, or:
 
 ```bash
-git clone https://github.com/Ayman6594/oauth-auth-lab.git
+git clone https://github.com/ayman-ibnousoufyane/oauth-auth-lab.git
 ```
 
 Open a terminal in the project folder (`oauth-auth-lab`, or `oauth-auth-lab-main` from the ZIP).
